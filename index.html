@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulário Blindado v2.0</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-6">
+
+  <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl p-8">
+
+    <h1 class="text-3xl font-bold text-center text-blue-600 mb-2">
+      Formulário Blindado v2.0
+    </h1>
+
+    <p class="text-center text-gray-500 mb-8">
+      Cadastro seguro com histórico de contatos
+    </p>
+
+    <!-- FORM -->
+    <form id="formulario" class="space-y-5">
+
+      <div>
+        <label class="block mb-2 font-semibold text-gray-700">
+          Nome
+        </label>
+
+        <input
+          type="text"
+          id="nome"
+          placeholder="Digite seu nome"
+          class="w-full border-2 border-gray-300 rounded-xl p-3 outline-none focus:border-blue-500 transition"
+        />
+      </div>
+
+      <div>
+        <label class="block mb-2 font-semibold text-gray-700">
+          Email
+        </label>
+
+        <input
+          type="email"
+          id="email"
+          placeholder="Digite seu email"
+          class="w-full border-2 border-gray-300 rounded-xl p-3 outline-none focus:border-blue-500 transition"
+        />
+      </div>
+
+      <div>
+        <label class="block mb-2 font-semibold text-gray-700">
+          Mensagem
+        </label>
+
+        <textarea
+          id="mensagem"
+          rows="4"
+          placeholder="Digite sua mensagem"
+          class="w-full border-2 border-gray-300 rounded-xl p-3 outline-none focus:border-blue-500 transition resize-none"
+        ></textarea>
+      </div>
+
+      <!-- BOTÕES -->
+      <div class="flex flex-col md:flex-row gap-4">
+
+        <button
+          type="submit"
+          class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl transition w-full"
+        >
+          Enviar
+        </button>
+
+        <button
+          type="button"
+          id="mostrar"
+          class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-xl transition w-full"
+        >
+          Mostrar Contatos
+        </button>
+
+        <button
+          type="button"
+          id="limpar"
+          class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-xl transition w-full"
+        >
+          Limpar Histórico
+        </button>
+
+      </div>
+    </form>
+
+    <!-- HISTÓRICO -->
+    <div class="mt-10">
+
+      <h2 class="text-2xl font-bold text-gray-800 mb-4">
+        Histórico de Contatos
+      </h2>
+
+      <div
+        id="historico"
+        class="space-y-4"
+      >
+        <p class="text-gray-500">
+          Nenhum contato salvo.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    const formulario = document.getElementById("formulario");
+    const historico = document.getElementById("historico");
+    const btnMostrar = document.getElementById("mostrar");
+    const btnLimpar = document.getElementById("limpar");
+
+    // ARRAY DE CONTATOS
+    let contatos = [];
+
+    // ENVIAR FORMULÁRIO
+    formulario.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const nome = document.getElementById("nome").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const mensagem = document.getElementById("mensagem").value.trim();
+
+      if (!nome || !email || !mensagem) {
+        alert("Preencha todos os campos!");
+        return;
+      }
+
+      // OBJETO CONTATO
+      const contato = {
+        nome,
+        email,
+        mensagem
+      };
+
+      // SALVAR NO ARRAY
+      contatos.push(contato);
+
+      alert("Contato salvo com sucesso!");
+
+      formulario.reset();
+    });
+
+    // MOSTRAR CONTATOS
+    btnMostrar.addEventListener("click", function() {
+
+      historico.innerHTML = "";
+
+      if (contatos.length === 0) {
+        historico.innerHTML = `
+          <p class="text-gray-500">
+            Nenhum contato salvo.
+          </p>
+        `;
+        return;
+      }
+
+      contatos.forEach((contato, index) => {
+
+        historico.innerHTML += `
+          <div class="bg-gray-100 border-l-4 border-blue-500 p-5 rounded-xl shadow">
+
+            <h3 class="font-bold text-lg text-blue-700">
+              Contato ${index + 1}
+            </h3>
+
+            <p class="mt-2">
+              <span class="font-semibold">Nome:</span>
+              ${contato.nome}
+            </p>
+
+            <p>
+              <span class="font-semibold">Email:</span>
+              ${contato.email}
+            </p>
+
+            <p>
+              <span class="font-semibold">Mensagem:</span>
+              ${contato.mensagem}
+            </p>
+
+          </div>
+        `;
+      });
+
+    });
+
+    // LIMPAR HISTÓRICO
+    btnLimpar.addEventListener("click", function() {
+
+      contatos = [];
+
+      historico.innerHTML = `
+        <p class="text-gray-500">
+          Histórico limpo com sucesso.
+        </p>
+      `;
+
+      alert("Histórico apagado!");
+
+    });
+  </script>
+
+</body>
+</html>
